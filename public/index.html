@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaperTrader — Dashboard</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════ TOP BAR ═══════════ -->
+  <header class="top-bar">
+    <div class="top-bar__left">
+      <h1 class="logo">PaperTrader</h1>
+    </div>
+    <div class="top-bar__center">
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot"></span>
+        <span class="status-text">Connecting…</span>
+      </div>
+    </div>
+    <div class="top-bar__right">
+      <time class="live-clock" id="live-clock"></time>
+    </div>
+  </header>
+
+  <!-- ═══════════ PORTFOLIO SUMMARY ═══════════ -->
+  <section class="portfolio-row">
+    <div class="card summary-card" data-animate>
+      <div class="summary-card__label">Total Equity</div>
+      <div class="summary-card__value" id="total-equity">$0.00</div>
+      <canvas class="sparkline" id="equity-sparkline" width="120" height="32"></canvas>
+    </div>
+    <div class="card summary-card" data-animate>
+      <div class="summary-card__label">Available Cash</div>
+      <div class="summary-card__value" id="available-cash">$0.00</div>
+      <div class="summary-card__sub" id="cash-pct">0% of equity</div>
+    </div>
+    <div class="card summary-card" data-animate>
+      <div class="summary-card__label">Total P&amp;L</div>
+      <div class="summary-card__value" id="total-pnl">$0.00</div>
+      <div class="summary-card__sub" id="total-pnl-pct">0.00%</div>
+    </div>
+    <div class="card summary-card" data-animate>
+      <div class="summary-card__label">Win Rate</div>
+      <div class="summary-card__value" id="win-rate-value">0%</div>
+      <div class="win-rate-ring" id="win-rate-ring">
+        <svg viewBox="0 0 40 40">
+          <circle class="ring-bg" cx="20" cy="20" r="16"></circle>
+          <circle class="ring-fill" cx="20" cy="20" r="16" id="win-rate-circle"></circle>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ MAIN CONTENT ═══════════ -->
+  <main class="main-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="main-left">
+
+      <!-- Chart -->
+      <div class="card chart-card" data-animate>
+        <div class="chart-toolbar">
+          <select class="select" id="symbol-select">
+            <option value="BTC/USDT">BTC/USDT</option>
+            <option value="ETH/USDT">ETH/USDT</option>
+            <option value="SOL/USDT">SOL/USDT</option>
+            <option value="BNB/USDT">BNB/USDT</option>
+            <option value="XRP/USDT">XRP/USDT</option>
+          </select>
+          <div class="timeframe-group" id="timeframe-group">
+            <button class="btn btn--tf active" data-tf="1m">1m</button>
+            <button class="btn btn--tf" data-tf="5m">5m</button>
+            <button class="btn btn--tf" data-tf="15m">15m</button>
+            <button class="btn btn--tf" data-tf="1h">1h</button>
+          </div>
+        </div>
+        <div id="chart-container" class="chart-container"></div>
+      </div>
+
+      <!-- Active Positions -->
+      <div class="card" data-animate>
+        <h2 class="section-title">Active Positions</h2>
+        <div class="table-wrap">
+          <table class="table" id="positions-table">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Side</th>
+                <th>Entry Price</th>
+                <th>Current Price</th>
+                <th>Qty</th>
+                <th>Unrealized P&amp;L</th>
+                <th>Stop Loss</th>
+                <th>Take Profit</th>
+                <th>Duration</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="positions-body">
+              <tr class="empty-row"><td colspan="10">No active positions</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="main-right">
+
+      <!-- Strategy Cards -->
+      <div class="strategies" id="strategies-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="card activity-card" data-animate>
+        <h2 class="section-title">Recent Activity</h2>
+        <div class="activity-feed" id="activity-feed">
+          <div class="activity-empty">No recent activity</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════ TRADE HISTORY ═══════════ -->
+  <section class="card history-section" data-animate>
+    <h2 class="section-title">Trade History</h2>
+    <div class="history-filters">
+      <select class="select" id="filter-symbol">
+        <option value="">All Symbols</option>
+        <option value="BTC/USDT">BTC/USDT</option>
+        <option value="ETH/USDT">ETH/USDT</option>
+        <option value="SOL/USDT">SOL/USDT</option>
+        <option value="BNB/USDT">BNB/USDT</option>
+        <option value="XRP/USDT">XRP/USDT</option>
+      </select>
+      <select class="select" id="filter-strategy">
+        <option value="">All Strategies</option>
+        <option value="RSI">RSI</option>
+        <option value="MA Crossover">MA Crossover</option>
+        <option value="MACD">MACD</option>
+      </select>
+      <select class="select" id="filter-outcome">
+        <option value="">All Outcomes</option>
+        <option value="win">Wins</option>
+        <option value="loss">Losses</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--history" id="history-table">
+        <thead>
+          <tr>
+            <th data-sort="date">Date</th>
+            <th data-sort="symbol">Symbol</th>
+            <th data-sort="strategy">Strategy</th>
+            <th data-sort="side">Side</th>
+            <th data-sort="entryPrice">Entry</th>
+            <th data-sort="exitPrice">Exit</th>
+            <th data-sort="quantity">Qty</th>
+            <th data-sort="pnl">P&amp;L ($)</th>
+            <th data-sort="pnlPct">P&amp;L (%)</th>
+            <th data-sort="duration">Duration</th>
+            <th data-sort="status">Status</th>
+          </tr>
+        </thead>
+        <tbody id="history-body">
+          <tr class="empty-row"><td colspan="11">No trade history</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination">
+      <button class="btn btn--ghost" id="page-prev" disabled>← Prev</button>
+      <span class="page-info" id="page-info">Page 1</span>
+      <button class="btn btn--ghost" id="page-next" disabled>Next →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ TOAST CONTAINER ═══════════ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script src="https://unpkg.com/lightweight-charts@4/dist/lightweight-charts.standalone.production.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

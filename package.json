@@ -1,0 +1,18 @@
+{
+  "name": "paper-trading-bot",
+  "version": "1.0.0",
+  "description": "A local paper trading bot with live crypto data and a monitoring dashboard",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["trading", "paper-trading", "crypto", "dashboard"],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.9.1",
+    "express": "^4.21.2",
+    "ws": "^8.18.1"
+  }
+}

@@ -1,0 +1,16 @@
+# Dipendenze Node.js
+node_modules/
+
+# Dati del bot (Database)
+# Ignoriamo la cartella data così non sovrascrivi il db del Raspberry quando fai push
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# File di sistema macOS
+.DS_Store
+
+# Variabili d'ambiente (se in futuro aggiungi chiavi API)
+.env

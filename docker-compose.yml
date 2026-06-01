@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  trading-bot:
+    build: .
+    container_name: paper-trading-bot
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - bot_data:/app/data
+
+volumes:
+  bot_data:
+    name: paper-trading-bot-data
